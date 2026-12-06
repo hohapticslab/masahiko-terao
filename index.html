@@ -280,6 +280,11 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--soft)}
 .vg img{width:100%;border-radius:12px;display:block;aspect-ratio:3/4;object-fit:cover}
 .flower{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 26px}
 .btn{font:inherit;font-size:15px;min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:var(--gold);color:#1b2438;cursor:pointer;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ficon{width:22px;height:22px;flex:none}
+.bouquet{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;min-height:0;margin:-12px 0 22px}
+.bouquet svg{width:var(--s,36px);height:var(--s,36px);transform:rotate(var(--r,0deg));animation:bloom 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg);opacity:0}60%{opacity:1}to{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
 .btn:disabled{opacity:.55;cursor:default}
 .btn:focus-visible,.filters button:focus-visible,.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 form{display:grid;gap:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:18px}
@@ -302,9 +307,10 @@ textarea{min-height:120px;resize:vertical}
     <p class="lead" lang="ja">寺尾さんに会いに来てくださって、ありがとうございます。花を一輪贈ったり、ひとことメッセージを残したりしていってください。</p>
     <p class="lead" lang="en">Thank you for stopping by to see him. Leave a flower or a few words for him.</p>
     <div class="flower">
-      <button class="btn" id="fbtn" type="button"><span lang="ja">花を贈る</span><span lang="en">Leave a flower</span></button>
+      <button class="btn" id="fbtn" type="button"><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12)"><ellipse rx="3.6" ry="6" cy="-5.5" fill="#f4a7b9"/><ellipse rx="3.6" ry="6" cy="-5.5" fill="#c3a6e0" transform="rotate(72)"/><ellipse rx="3.6" ry="6" cy="-5.5" fill="#f7c59f" transform="rotate(144)"/><ellipse rx="3.6" ry="6" cy="-5.5" fill="#a8d0f0" transform="rotate(216)"/><ellipse rx="3.6" ry="6" cy="-5.5" fill="#fff" transform="rotate(288)"/><circle r="3" fill="#e0a526"/></g></svg><span lang="ja">花を贈る</span><span lang="en">Leave a flower</span></button>
       <span id="fcount" aria-live="polite"></span>
     </div>
+    <div class="bouquet" id="bouquet" aria-hidden="true"></div>
     <form id="gform">
       <label for="gname"><span lang="ja">お名前</span><span lang="en">Your name</span></label>
       <input id="gname" maxlength="80" autocomplete="name" required>
@@ -429,11 +435,22 @@ async function send(kind,name,text){
   const body=new URLSearchParams();body.append('entry.487372836',kind);body.append('entry.1603480404',name);body.append('entry.1023036112',text);
   await fetch(FORM,{method:'POST',mode:'no-cors',body});
 }
+const PET=['#f4a7b9','#c3a6e0','#f7c59f','#a8d0f0','#fdfdfd','#f6d365','#b8e0c2'];
+function addFlower(){
+  const box=document.getElementById('bouquet');
+  const c=PET[Math.floor(Math.random()*PET.length)],c2=PET[Math.floor(Math.random()*PET.length)];
+  const n=5+Math.floor(Math.random()*2),s=28+Math.random()*14,r=Math.floor(Math.random()*60-30);
+  let p='';for(let i=0;i<n;i++)p+=`<ellipse rx="4.4" ry="6.6" cy="-5.6" stroke="rgba(0,0,0,.08)" stroke-width=".4" fill="${i%2&&n===6?c2:c}" transform="rotate(${i*360/n})"/>`;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','-12 -12 24 24');svg.style.setProperty('--s',s.toFixed(0)+'px');svg.style.setProperty('--r',r+'deg');
+  svg.innerHTML=p+'<circle r="3.1" fill="#e0a526"/><circle r="1.4" fill="#f6d365"/>';
+  box.append(svg);while(box.children.length>30)box.firstElementChild.remove();
+}
 function renderFlowers(){}
 let sending=false;
 document.getElementById('fbtn').addEventListener('click',async()=>{
   if(sending)return;sending=true;const b=document.getElementById('fbtn');b.disabled=true;
-  try{await send('花','','');document.getElementById('fcount').textContent=T('花を贈っていただきました。ありがとうございます。','You left a flower. Thank you.')}
+  try{addFlower();await send('花','','');document.getElementById('fcount').textContent=T('花を贈っていただきました。ありがとうございます。','You left a flower. Thank you.')}
   catch(e){st.textContent=T('送信できませんでした。','Could not send. Please try again later.')}
   setTimeout(()=>{b.disabled=false;sending=false},1500);
 });
