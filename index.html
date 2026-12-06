@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寺尾将彦 Masahiko Terao</title>
+<meta name="description" content="寺尾将彦（1981–2024）視覚科学者の研究と業績のアーカイブ / In memory of Masahiko Terao, vision scientist">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, tender, scholarly — a memorial that is mostly about the work.
+   IDEA: a visual-science stimulus card: a fixation point and a moving dot tracing an eye-movement path.
+   PICTURE: his portrait beside a drawn pursuit trajectory, the dot gliding slowly.
+   COLOUR and TYPE: white paper, deep night-blue ink, one soft marigold for flowers; Noto Serif JP titles, Noto Sans JP text.
+   LAYOUT: one long page, sticky section links, bilingual toggle. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1524);--soft:light-dark(#f3f5f9,#151e31);--ink:light-dark(#1b2438,#e6e9f0);--mute:light-dark(#5b6478,#9aa3b6);--line:light-dark(#dfe3ea,#26314a);--deep:light-dark(#1d2b4a,#0a1020);--gold:light-dark(#d7961c,#f0b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}h3{font-size:19px}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1080px;margin:0 auto}
+.lead{max-width:68ch;color:var(--mute)}
+html[data-lang=ja] [lang=en],html[data-lang=en] [lang=ja]{display:none!important}
+html{scroll-padding-top:72px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px);max-width:none}
+nav .links{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:14px;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--soft)}
+.lang{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;border:0;background:none;color:var(--mute);padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--deep);color:#fff}
+</style>
+<nav aria-label="Sections"><div class="in">
+  <div class="links">
+    <a href="#about"><span lang="ja">略歴</span><span lang="en">Biography</span></a>
+    <a href="#research"><span lang="ja">研究</span><span lang="en">Research</span></a>
+    <a href="#talks"><span lang="ja">講演</span><span lang="en">Talks</span></a>
+    <a href="#publications"><span lang="ja">業績</span><span lang="en">Publications</span></a>
+    <a href="#grants"><span lang="ja">研究費・受賞</span><span lang="en">Grants &amp; awards</span></a>
+    <a href="#remembrance"><span lang="ja">寺尾さんを囲んで</span><span lang="en">Gathered around Terao-san</span></a>
+    <a href="#visit"><span lang="ja">ひとこと</span><span lang="en">A few words</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="ja" aria-pressed="true">日本語</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div></nav>
+
+<style>
+.hero{background:var(--deep);color:#eef1f7;padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:.04em}
+.hero .en-name{font-family:"Noto Serif JP",serif;font-size:clamp(20px,2.4vw,26px);opacity:.85;margin-top:8px}
+.hero .dates{font-size:15px;opacity:.7;margin:14px 0 26px;letter-spacing:.08em}
+.hero p{max-width:52ch;color:#cfd6e4;margin:0 0 12px}
+.hero .sig{font-size:14px;opacity:.7}
+.stim{position:relative;aspect-ratio:4/5;max-height:560px;border-radius:14px;overflow:hidden;background:#0b1222}
+.stim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stim svg{position:absolute;inset:0;width:100%;height:100%}
+.dot{animation:glide 9s ease-in-out infinite alternate}
+@keyframes glide{from{offset-distance:0%}to{offset-distance:100%}}
+@media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}.stim{max-height:420px;aspect-ratio:1/1}}
+</style>
+<header class="hero"><div class="in">
+  <div>
+    <h1>寺尾 将彦</h1>
+    <div class="en-name">Masahiko Terao</div>
+    <div class="dates">1981 – 2024 ・ <span lang="ja">視覚科学者</span><span lang="en">Vision scientist</span></div>
+    <p lang="ja">私たちの目は絶えず動き、網膜の像は揺れ続けているのに、なぜ世界は安定して見えるのか――寺尾さんはこの問いを、心理物理学と脳機能イメージングで追い続けました。</p>
+    <p lang="en">Why does the world look stable when our eyes never stop moving and the image on the retina keeps shifting? He spent his career pursuing this question through psychophysics and brain imaging.</p>
+    <p lang="ja">生前、彼は「オンラインにお墓があって、友だちみんなが訪ねてきてくれたら嬉しい」と冗談めかして話していました。このサイトはその願いをかなえ、研究者としての歩みを残すためのものです。どうぞ気軽に立ち寄ってください。</p>
+    <p lang="en">He often joked that he would like a grave online, and that he would be happy if all his friends could come and visit it. This site is made to honor that wish and to keep a record of his work. Please drop by any time.</p>
+  </div>
+  <div class="stim" aria-label="Portrait of Masahiko Terao">
+    <img src="img/portrait.jpg" alt="寺尾将彦 Masahiko Terao">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0b1222" stop-opacity="0"/><stop offset="1" stop-color="#0b1222" stop-opacity=".75"/></linearGradient></defs>
+      <rect width="400" height="500" fill="url(#fade)"/>
+      <path d="M40 448 C 120 404, 220 474, 360 420" fill="none" stroke="#f0b84a" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 6"/>
+      <g stroke="#fff" stroke-opacity=".8" stroke-width="1.4"><line x1="200" y1="434" x2="200" y2="446"/><line x1="194" y1="440" x2="206" y2="440"/></g>
+      <circle class="dot" r="5" fill="#f0b84a" style="offset-path:path('M40 448 C 120 404, 220 474, 360 420')"/>
+    </svg>
+  </div>
+</div></header>
+
+<style>
+.tl{list-style:none;margin:24px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 26px}
+.tl li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--deep)}
+:root[data-theme=dark] .tl li::before{border-color:var(--gold)}
+.tl b{display:block;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl span{color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kw span{font-size:13px;padding:4px 12px;border-radius:999px;background:var(--soft)}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="in two">
+  <div>
+    <h2><span lang="ja">略歴</span><span lang="en">Biography</span></h2>
+    <p lang="ja">1981年、兵庫県生まれ。<a href="https://psysci.kwansei.ac.jp/">関西学院大学</a>で八木昭宏教授のもと眼球運動と注意・時間知覚の研究を始め、大学院在学中に<a href="https://www.rd.ntt/cs/">NTTコミュニケーション科学基礎研究所</a>（<a href="http://www.cog.ist.i.kyoto-u.ac.jp/">西田眞也</a>研究室）で行った研究をNature Neuroscience誌に発表しました。その後、東京大学の<a href="https://www.l.u-tokyo.ac.jp/~ikuya/">村上郁也研究室</a>で研究員・日本学術振興会特別研究員として追跡眼球運動と運動・色・位置の知覚を研究し、2015年に<a href="https://www.yamaguchi-u.ac.jp/rits/">山口大学時間学研究所</a>に着任。視覚研究にとどまらず、眼科学、触覚、4次元可視化、時間学など、多くの分野の研究者と協働しました。</p>
+    <p lang="en">Born in 1981 in Hyogo Prefecture. He began studying eye movements, attention and time perception under Prof. Akihiro Yagi at <a href="https://psysci.kwansei.ac.jp/">Kwansei Gakuin University</a>, and while still a graduate student he published work done at <a href="https://www.rd.ntt/cs/">NTT Communication Science Laboratories</a> (with <a href="http://www.cog.ist.i.kyoto-u.ac.jp/">Shin'ya Nishida</a>) in <i>Nature Neuroscience</i>. He then worked with <a href="https://www.l.u-tokyo.ac.jp/~ikuya/e/">Ikuya Murakami</a> at the University of Tokyo as a project researcher and JSPS postdoctoral fellow, studying smooth pursuit and the perception of motion, color and position. In 2015 he joined the <a href="https://www.yamaguchi-u.ac.jp/rits/">Research Institute for Time Studies</a> at Yamaguchi University. Beyond vision science, he collaborated widely with ophthalmologists and with researchers in haptics, 4D visualization and time studies.</p>
+    <div class="kw" aria-label="Keywords">
+      <span lang="ja">時空間知覚</span><span lang="ja">眼球運動</span><span lang="ja">運動視</span><span lang="ja">周辺視</span><span lang="ja">4次元知覚</span><span lang="ja">眼科学</span><span lang="ja">触覚</span><span lang="ja">MRI</span>
+      <span lang="en">Spatiotemporal perception</span><span lang="en">Eye movements</span><span lang="en">Motion vision</span><span lang="en">Peripheral vision</span><span lang="en">4D perception</span><span lang="en">Ophthalmology</span><span lang="en">Touch</span><span lang="en">MRI</span>
+    </div>
+  </div>
+  <ol class="tl">
+    <li><b>2004</b><span lang="ja">関西学院大学 文学部 心理学科 卒業</span><span lang="en">B.A. in Psychology, Kwansei Gakuin University</span></li>
+    <li><b>2006</b><span lang="ja">関西学院大学大学院 文学研究科 心理学専攻 博士課程前期課程 修了</span><span lang="en">M.A., Graduate School of Humanities, Kwansei Gakuin University</span></li>
+    <li><b>2007–2009</b><span lang="ja">NTTコミュニケーション科学基礎研究所 実習生として研究</span><span lang="en">Research trainee, NTT Communication Science Laboratories</span></li>
+    <li><b>2009</b><span lang="ja">同 博士課程後期課程 単位取得退学（のち博士（心理学））</span><span lang="en">Completed doctoral coursework, Kwansei Gakuin (later Ph.D. in Psychology)</span></li>
+    <li><b>2009–2011</b><span lang="ja">東京大学大学院 総合文化研究科 特任研究員</span><span lang="en">Project Researcher, Graduate School of Arts and Sciences, University of Tokyo</span></li>
+    <li><b>2011–2014</b><span lang="ja">日本学術振興会 特別研究員PD</span><span lang="en">JSPS Postdoctoral Research Fellow</span></li>
+    <li><b>2014–2015</b><span lang="ja">東京大学大学院 人文社会系研究科 特任研究員</span><span lang="en">Project Researcher, Graduate School of Humanities and Sociology, University of Tokyo</span></li>
+    <li><b>2015–2020</b><span lang="ja">山口大学 時間学研究所 講師（テニュアトラック）</span><span lang="en">Lecturer (tenure track), Research Institute for Time Studies, Yamaguchi University</span></li>
+    <li><b>2020–2024</b><span lang="ja">山口大学 時間学研究所 講師</span><span lang="en">Lecturer, Research Institute for Time Studies, Yamaguchi University</span></li>
+  </ol>
+</div></section>
+
+<style>
+#research{background:var(--soft)}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:28px}
+.th{background:var(--bg);border-radius:12px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.th svg{width:56px;height:56px;flex:none}
+.th p{margin:0;font-size:15px}
+.th.warm{background:light-dark(#fff3e8,#2a2019)}
+.th.warm h3{color:light-dark(#9a4a12,#f3b27a)}
+.th.warm .ref{border-top-color:light-dark(#f3d5bb,#4a3626)}
+.th .ref{font-size:13px;color:var(--mute);margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="research"><div class="in">
+  <h2><span lang="ja">研究</span><span lang="en">Research</span></h2>
+  <p class="lead" lang="ja">私たちの目は1秒間に何度も跳ね（サッカード）、動くものを滑らかに追い（追跡眼球運動）、そのたびに網膜上の像は大きく揺れます。寺尾さんの研究は一貫して、このような不安定な信号から脳がどのように安定した時間・空間・色・動きの知覚を作り出しているのかを問うものでした。</p>
+  <p class="lead" lang="en">Our eyes jump several times a second (saccades) and glide to follow moving things (smooth pursuit), and each time the image on the retina is thrown about. His work asked, again and again, how the brain builds stable perception of time, space, color and motion out of such unstable signals.</p>
+  <div class="themes">
+    <article class="th">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="14" cy="28" r="5" fill="var(--gold)"/><circle cx="42" cy="28" r="5" fill="var(--gold)" opacity=".45"/><path d="M14 40h28" stroke="currentColor" stroke-width="1.5"/><path d="M22 40l-4-3m4 3l-4 3M34 40l4-3m-4 3l4 3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      <h3><span lang="ja">見えにくさが時間を縮める</span><span lang="en">When seeing less makes time shorter</span></h3>
+      <p lang="ja">サッカードの直前に短い時間間隔が縮んで感じられる現象は、脳が眼球運動を予測して時間表現を歪めるためだと考えられていました。寺尾さんは、眼を動かさなくても刺激の見えにくさ（過渡応答の低下）だけで同じ時間圧縮が起こることを示し、それが「時間そのものの圧縮」ではなく時間的な区切りの検出の失敗であることを明らかにしました。</p>
+      <p lang="en">Brief intervals seem compressed just before a saccade, which had been explained as the brain distorting time in anticipation of the eye movement. He showed that simply reducing the visibility of transient signals, with no eye movement at all, produces the same compression. The effect is a failure to detect temporal segmentation, not a compression of time itself.</p>
+      <div class="ref">Terao et al., <i>Nature Neuroscience</i> 2008</div>
+    </article>
+    <article class="th">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 36c10-14 34-14 44 0" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="2 4"/><circle cx="28" cy="25.5" r="6" fill="#d9534f"/><circle cx="34" cy="25.5" r="6" fill="#3a8fd9" opacity=".7"/></svg>
+      <h3><span lang="ja">追跡眼球運動と色・動き</span><span lang="en">Smooth pursuit, color and motion</span></h3>
+      <p lang="ja">動く対象を眼で追うと、色の時間分解能が高まり、追跡と反対方向（外界では静止している方向）の網膜上の動きが強調されることを発見しました。脳は眼球運動から予測できる動きを信頼できる信号として扱い、静止した世界を静止して見せていると考えられます。</p>
+      <p lang="en">He found that following a moving target with the eyes sharpens the temporal resolution of color vision and enhances retinal motion opposite to the pursuit, the motion of things that are actually stationary. The brain seems to treat motion it can predict from the eye movement as a trustworthy signal, which keeps the world looking still.</p>
+      <div class="ref"><i>PLoS ONE</i> 2010 · <i>J Vision</i> 2011, 2015 · <i>i-Perception</i> 2020</div>
+    </article>
+    <article class="th">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="28" cy="28" r="2" fill="currentColor"/><circle cx="44" cy="22" r="4" fill="var(--gold)"/><circle cx="40" cy="22" r="4" fill="var(--gold)" opacity=".35"/></svg>
+      <h3><span lang="ja">位置と周辺視</span><span lang="en">Position and peripheral vision</span></h3>
+      <p lang="ja">動きが物の見かけの位置をずらす現象や、周辺視でドットの間隔が縮んだり伸びたりして見える現象を調べ、私たちが物の「位置」をどのように作り出しているのかを探りました。近年は、科研費（基盤C）の研究代表者としてこのテーマを深めていました。</p>
+      <p lang="en">He studied how motion shifts the apparent position of objects and how distances between dots shrink or stretch in peripheral vision, to understand how the brain constructs where things are. In recent years he was taking this theme further as principal investigator of a KAKENHI grant.</p>
+      <div class="ref"><i>J Vision</i> 2012, 2013, 2016 · ECVP 2018, 2019</div>
+    </article>
+    <article class="th">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="28" rx="21" ry="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M28 12v32M10 24c8 4 28 4 36 0" stroke="currentColor" stroke-width="1" opacity=".5" fill="none"/><circle cx="38" cy="34" r="4" fill="var(--gold)"/></svg>
+      <h3><span lang="ja">眼の病気と脳</span><span lang="en">Eye disease and the brain</span></h3>
+      <p lang="ja">東京慈恵会医科大学眼科のチームと十年以上にわたり、黄斑変性や遺伝性視神経症の患者さんの視覚野・白質経路をMRIで調べました。網膜からの入力を失った視覚野が、課題に応じて活動することなどを明らかにしています。</p>
+      <p lang="en">For more than a decade he worked with the ophthalmology team at Jikei University School of Medicine, using MRI to study the visual cortex and white-matter pathways of patients with macular degeneration and hereditary optic neuropathy. The team showed, for example, that visual cortex deprived of retinal input still responds depending on the task.</p>
+      <div class="ref"><i>Current Biology</i> 2021 · <i>IOVS</i> 2014 · <i>Brain Struct Funct</i> 2018</div>
+    </article>
+    <article class="th">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="12" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="22" y="22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 12l10 10M34 12l10 10M12 34l10 10M34 34l10 10" stroke="var(--gold)" stroke-width="1.5"/></svg>
+      <h3><span lang="ja">明るさ・形・4次元</span><span lang="en">Brightness, shape and four dimensions</span></h3>
+      <p lang="ja">クレイク・オブライエン・コーンスウィート錯視における明るさの時間窓や、局所的に曖昧な動き信号の空間統合を研究。さらに数学者と協力し、VRで4次元空間を直感的に理解するシステムの評価実験に心理物理学の立場から取り組みました。</p>
+      <p lang="en">He studied the temporal window for surface brightness in the Craik–O'Brien–Cornsweet illusion and the spatial pooling of ambiguous motion signals. With mathematicians he also designed psychophysical experiments to evaluate a VR system for intuitively understanding four-dimensional space.</p>
+      <div class="ref"><i>Front Hum Neurosci</i> 2011, 2014 · <i>J Neurophysiol</i> 2012</div>
+    </article>
+    <article class="th warm">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 40c6-14 12-14 18 0s12 14 18 0" stroke="#c96a2b" stroke-width="1.5" fill="none"/><path d="M14 18h28" stroke="#e8955a" stroke-width="3" stroke-linecap="round"/><path d="M14 24h18" stroke="#e8955a" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>
+      <h3><span lang="ja">時間学と触覚</span><span lang="en">Time studies and touch</span></h3>
+      <p lang="ja">時間学研究所では、時間感覚と朝型・夜型の関係など分野横断の研究に参加。また温度と触覚が「同時」と感じられる時間窓を測る研究で、触覚研究にも貢献しました。</p>
+      <p lang="en">At the Institute for Time Studies he joined cross-disciplinary work such as the link between time awareness and morningness–eveningness. He also contributed to haptics by helping measure the window in which a warmth or cold stimulus and a touch are felt as simultaneous.</p>
+      <p lang="ja">視覚の研究者でありながら、触覚の研究にも好奇心をもって取り組みました。触覚研究は九州大学 <a href="https://sites.google.com/view/hohapticslab/home">Ho Haptics Lab</a> との共同研究です。</p>
+      <p lang="en">A vision scientist, he brought the same curiosity to touch. The touch research was done with the <a href="https://sites.google.com/view/hohapticslab/home">Ho Haptics Lab</a>, Kyushu University.</p>
+      <div class="ref"><i>J Circadian Rhythms</i> 2023 · <i>IEEE Trans Haptics</i> 2024</div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.talk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.talk .pl{font-family:"Noto Serif JP",serif;font-size:20px;font-weight:600;margin:0 0 6px}
+.talk p{margin:0}
+.yt{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:500;white-space:nowrap}
+.yt svg{width:22px;height:22px}
+@media(max-width:600px){.talk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="talks"><div class="in">
+  <h2><span lang="ja">講演</span><span lang="en">Talks</span></h2>
+  <div class="talk">
+    <div>
+      <p class="pl">寺尾將彦先生 講演シリーズ / Dr. Masahiko Terao Lecture Series</p>
+      <p lang="ja">寺尾さんが自身の研究や視覚の不思議について語った講演を、YouTubeの再生リストにまとめました（全8本）。</p>
+      <p lang="en">Talks in which he explains his research and the wonders of vision, collected in a YouTube playlist (8 videos).</p>
+    </div>
+    <a class="yt" href="https://www.youtube.com/playlist?list=PLgzxnNIqwW0pGh8W3CjwKzCZxQvYS6bwG"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><span lang="ja">再生リストを見る</span><span lang="en">Watch the playlist</span></a>
+  </div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px;align-items:center}
+.filters button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.filters input{font:inherit;font-size:16px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 200px}
+.count{font-size:13px;color:var(--mute);margin:6px 0 0}
+.year{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:16px 0}
+.year>b{font-family:"Noto Serif JP",serif;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.pub{margin:0 0 14px}.pub:last-child{margin:0}
+.pub .t{font-weight:500}.pub .a,.pub .v{font-size:14px;color:var(--mute)}
+.pub .me{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.pub .key{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;background:var(--gold);color:#1b2438;margin-left:6px;vertical-align:2px}
+.pub .tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px}
+.pub a{font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.more{font:inherit;font-size:15px;min-height:44px;margin-top:18px;padding:8px 22px;border-radius:999px;border:1px solid var(--deep);background:var(--bg);color:var(--ink);cursor:pointer}
+:root[data-theme=dark] .more{border-color:var(--gold)}
+.more:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+<section class="band" id="publications"><div class="in">
+  <h2><span lang="ja">業績</span><span lang="en">Publications</span></h2>
+  <p class="lead" lang="ja">論文・国際会議論文、国内誌（眼科）、著書、学会抄録。下線は寺尾さんです。まず代表的業績を表示しています。</p>
+  <p class="lead" lang="en">Papers and proceedings, domestic ophthalmology journals, a book, and conference abstracts. His name is underlined. His key papers are shown first.</p>
+  <div id="pubtools" hidden>
+  <div class="filters" role="group" aria-label="Filter">
+    <button type="button" data-f="all" aria-pressed="true"><span lang="ja">すべて</span><span lang="en">All</span></button>
+    <button type="button" data-f="j" aria-pressed="false"><span lang="ja">論文</span><span lang="en">Papers</span></button>
+    <button type="button" data-f="key" aria-pressed="false"><span lang="ja">代表的業績</span><span lang="en">Key papers</span></button>
+    <button type="button" data-f="c" aria-pressed="false"><span lang="ja">国内誌（眼科）</span><span lang="en">Domestic journals (ophthalmology)</span></button>
+    <button type="button" data-f="b" aria-pressed="false"><span lang="ja">著書・学位論文</span><span lang="en">Book &amp; thesis</span></button>
+    <button type="button" data-f="a" aria-pressed="false"><span lang="ja">学会抄録</span><span lang="en">Abstracts</span></button>
+    <input id="q" type="search" placeholder="Search / 検索" aria-label="Search publications">
+  </div>
+  <p class="count" id="count"></p>
+  </div>
+  <div id="pubs"></div>
+  <button type="button" class="more" id="more"></button>
+  <p class="note"><span lang="ja">出典：OpenAlex、KAKEN、CiNii、<a href="https://researchmap.jp/terao_masahiko">researchmap</a>。漏れや誤りがあればお知らせください。</span><span lang="en">Compiled from OpenAlex, KAKEN, CiNii and <a href="https://researchmap.jp/terao_masahiko">researchmap</a>. Corrections and additions are welcome.</span></p>
+</div></section>
+
+<style>
+#grants{background:var(--soft)}
+.glist{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.glist li{background:var(--bg);border-radius:10px;padding:14px 18px}
+.glist b{font-weight:500}.glist small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+</style>
+<section class="band" id="grants"><div class="in two">
+  <div>
+    <h2><span lang="ja">研究費</span><span lang="en">Research grants</span></h2>
+    <ul class="glist">
+      <li><b><span lang="ja">周辺視における位置ずれと物体位置の生成メカニズム</span><span lang="en">How apparent object position is generated: position shifts in peripheral vision</span></b><small><span lang="ja">科研費 基盤研究(C)・研究代表者・2022–2024</span><span lang="en">KAKENHI Grant-in-Aid for Scientific Research (C), Principal Investigator, 2022–2024</span></small></li>
+      <li><b><span lang="ja">明瞭な視覚体験を支える空間的画像処理の時間特性</span><span lang="en">Temporal properties of the spatial image processing behind clear visual experience</span></b><small><span lang="ja">科研費 若手研究・研究代表者・2018–2019</span><span lang="en">KAKENHI Early-Career Scientists, Principal Investigator, 2018–2019</span></small></li>
+      <li><b><span lang="ja">眼疾患によるヒト視覚野の形態・機能変化の脳画像研究（3課題）</span><span lang="en">Neuroimaging of changes in human visual cortex caused by eye disease (3 projects)</span></b><small><span lang="ja">科研費 基盤研究(C)・研究分担者・2019–2024（東京慈恵会医科大学）</span><span lang="en">KAKENHI (C), Co-Investigator, 2019–2024 (Jikei University School of Medicine)</span></small></li>
+      <li><b><span lang="ja">VRによる4次元空間の可視化と複雑力学系</span><span lang="en">Visualizing 4D space in VR and complex dynamical systems</span></b><small><span lang="ja">科研費 挑戦的研究(萌芽)・研究分担者・2018–2022（九州大学）</span><span lang="en">KAKENHI Challenging Research (Exploratory), Co-Investigator, 2018–2022 (Kyushu University)</span></small></li>
+      <li><b><span lang="ja">眼球運動による視覚情報の時空間統合および分離の解明</span><span lang="en">Spatiotemporal integration and segregation of visual information during eye movements</span></b><small><span lang="ja">日本学術振興会 特別研究員奨励費・2011–2013</span><span lang="en">JSPS Grant-in-Aid for JSPS Fellows, 2011–2013</span></small></li>
+      <li><b><span lang="ja">サッカードの軌道曲率を用いた注意制御要因による顕著性算出メカニズムの解明</span><span lang="en">Saliency computation by attentional control, studied through saccade trajectory curvature</span></b><small><span lang="ja">日本学術振興会 特別研究員奨励費・2006–2008</span><span lang="en">JSPS Grant-in-Aid for JSPS Fellows, 2006–2008</span></small></li>
+    </ul>
+    <p class="note"><a href="https://nrid.nii.ac.jp/ja/nrid/1000050772357">KAKEN</a> · <a href="https://researchmap.jp/terao_masahiko">researchmap</a> <span lang="ja">（課題名は要約）</span><span lang="en">(project titles summarized)</span></p>
+  </div>
+  <div>
+    <h2><span lang="ja">受賞</span><span lang="en">Awards</span></h2>
+    <ul class="glist">
+      <li><b>The Young Psychonomic Scientist of the Year 2015</b><small>2015 · <span lang="ja">日本基礎心理学会 若手研究者特別委員会</span><span lang="en">Japanese Psychonomic Society, Special Committee for Young Researchers</span></small></li>
+      <li><b><span lang="ja">日本基礎心理学会 第33回大会 優秀発表賞</span><span lang="en">Outstanding Presentation Award, 33rd Annual Meeting of the Japanese Psychonomic Society</span></b><small>2014</small></li>
+      <li><b><span lang="ja">日本基礎心理学会 第30回大会 優秀発表賞</span><span lang="en">Outstanding Presentation Award, 30th Annual Meeting of the Japanese Psychonomic Society</span></b><small>2011</small></li>
+      <li><b><span lang="ja">日本基礎心理学会 第29回大会 優秀発表賞</span><span lang="en">Outstanding Presentation Award, 29th Annual Meeting of the Japanese Psychonomic Society</span></b><small>2010 · "Contrast-dependent effects of smooth pursuit eye movement on the perceived direction of ambiguous retinal motion" (Terao, Murakami &amp; Nishida)</small></li>
+      <li><b><span lang="ja">日本基礎心理学会 第29回大会 優秀発表賞（共著）</span><span lang="en">Outstanding Presentation Award, 29th Annual Meeting of the Japanese Psychonomic Society (co-author)</span></b><small>2010 · "Effects of envelope motion and carrier motion in Gabor patch on perceived position" (Hisakata, Terao &amp; Murakami)</small></li>
+      <li><b><span lang="ja">日本視覚学会 2008年冬季大会 ベストプレゼンテーション賞</span><span lang="en">Best Presentation Award, Vision Society of Japan 2008 Winter Meeting</span></b><small>2008</small></li>
+      <li><b><span lang="ja">日本視覚学会 2007年冬季大会 ベストプレゼンテーション賞</span><span lang="en">Best Presentation Award, Vision Society of Japan 2007 Winter Meeting</span></b><small>2007</small></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.ev article{border:1px solid var(--line);border-radius:12px;padding:20px}
+.ev time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ev p{margin:8px 0 0;font-size:15px}
+</style>
+<section class="band" id="remembrance"><div class="in">
+  <h2><span lang="ja">寺尾さんを囲んで</span><span lang="en">Gathered around Terao-san</span></h2>
+  <p class="lead" lang="ja">寺尾さんのまわりには、いつも人が集まっていました。今も彼を囲んで、仲間たちによる会や記事、そして若い研究者のための賞が生まれています。</p>
+  <p class="lead" lang="en">People always gathered around him. They still do: his colleagues and friends have come together for meetings and articles, and an award now encourages young researchers in his name.</p>
+  <div class="ev">
+    <article><time>2025-03-24</time><h3><span lang="ja">時間学特別研究会「寺尾先生を囲む会」</span><span lang="en">Special Time Studies Meeting in memory of Dr. Terao</span></h3><p lang="ja">山口大学吉田キャンパス。共同研究者たちが寺尾さんとの研究を振り返りました。</p><p lang="en">Yoshida Campus, Yamaguchi University. His collaborators looked back on the research they did together.</p></article>
+    <article><time>2025</time><h3><span lang="ja">寺尾将彦さん記念セッション・思い出を語る会</span><span lang="en">Memorial session for Masahiko Terao</span></h3><p lang="ja">日本視覚学会2025年夏季大会（盛岡）。</p><p lang="en">Vision Society of Japan, 2025 Summer Meeting, Morioka.</p></article>
+    <article><time>2025–</time><h3><span lang="ja">日本視覚学会「寺尾若手研究賞」</span><span lang="en">Terao Young Researcher Award, Vision Society of Japan</span></h3><p lang="ja">寺尾さんを記念して日本視覚学会に設けられた賞で、大会で特に優れた発表を行った若手会員に贈られます。2025年夏季大会から授与されています。 <a href="https://www.visionsociety.jp/Terao_award.html">日本視覚学会</a></p><p lang="en">An award established by the Vision Society of Japan in his memory, given to young members for outstanding presentations at the Society's meetings. It has been awarded since the 2025 Summer Meeting. <a href="https://www.visionsociety.jp/Terao_award.html">Vision Society of Japan</a></p></article>
+    <article><time>2026</time><h3><span lang="ja">『VISION』38巻2号の記念記事</span><span lang="en">Articles in <i>VISION</i> 38(2)</span></h3>
+      <p>西田眞也「動くことのできる目で不均一にサンプリングした外界の時空間情報を脳はどのように再構成しているのか―寺尾将彦君との共同研究について」 <a href="https://www.jstage.jst.go.jp/article/vision/38/2/38_85/_article/-char/ja">J-STAGE</a></p>
+      <p>Ikuya Murakami, "Motion is in the Eye of the Beholder: Prof. Terao's Dynamic Devotion to Visual Tricks" <a href="https://www.jstage.jst.go.jp/article/vision/38/2/38_88/_article/-char/en">J-STAGE</a></p></article>
+  </div>
+</div></section>
+
+<style>
+#visit{background:var(--deep);color:#eef1f7}
+#visit .lead{color:#c3cbdb}
+.vg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,56px);align-items:start}
+.vg img{width:100%;border-radius:12px;display:block;aspect-ratio:3/4;object-fit:cover}
+.flower{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 26px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:var(--gold);color:#1b2438;cursor:pointer;font-weight:500}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,.filters button:focus-visible,.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+form{display:grid;gap:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:18px}
+label{font-size:14px;color:#c3cbdb}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.2);color:#fff}
+textarea{min-height:120px;resize:vertical}
+.status{font-size:14px;color:#f0d48c;min-height:1.5em;margin:0}
+.msgs{display:grid;gap:12px;margin-top:22px}
+.msg{background:rgba(255,255,255,.06);border-radius:10px;padding:14px 16px}
+.msg p{margin:0;white-space:pre-wrap}.msg small{display:block;color:#aab3c6;margin-top:6px}
+.admin{margin-top:26px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+.admin .row{display:flex;gap:8px;margin-top:8px}.admin .row button{min-height:40px}
+.ghost{font:inherit;font-size:14px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+@media(max-width:720px){.vg{grid-template-columns:minmax(0,1fr)}.vg img{aspect-ratio:4/3}}
+</style>
+<section class="band" id="visit"><div class="in vg">
+  <img src="img/sailing.jpg" alt="寺尾将彦 on a sailboat / Masahiko Terao sailing" loading="lazy">
+  <div>
+    <h2><span lang="ja">ひとこと</span><span lang="en">A few words</span></h2>
+    <p class="lead" lang="ja">寺尾さんに会いに来てくださって、ありがとうございます。花を一輪贈ったり、ひとことメッセージを残したりしていってください。</p>
+    <p class="lead" lang="en">Thank you for stopping by to see him. Leave a flower or a few words for him.</p>
+    <div class="flower">
+      <button class="btn" id="fbtn" type="button"><span lang="ja">花を贈る</span><span lang="en">Leave a flower</span></button>
+      <span id="fcount" aria-live="polite"></span>
+    </div>
+    <form id="gform">
+      <label for="gname"><span lang="ja">お名前</span><span lang="en">Your name</span></label>
+      <input id="gname" maxlength="80" autocomplete="name" required>
+      <label for="gtext"><span lang="ja">メッセージ</span><span lang="en">Message</span></label>
+      <textarea id="gtext" maxlength="2000" required></textarea>
+      <button class="btn" type="submit"><span lang="ja">送る</span><span lang="en">Send</span></button>
+    </form>
+    <p class="status" id="gstatus" aria-live="polite"></p>
+    <div class="msgs" id="msgs"></div>
+
+  </div>
+</div></section>
+
+<style>
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+</style>
+<footer><span lang="ja">寺尾将彦（1981–2024）の記録として家族が作成しました。</span><span lang="en">Made by his family in memory of Masahiko Terao (1981–2024).</span></footer>
+
+<script>
+{
+const P=[
+{y:2024,k:'j',a:'Jodai T, Jones LA, Terao M, Ho H-N',t:'Perceiving synchrony: Determining thermal-tactile simultaneity windows',v:'IEEE Transactions on Haptics, 17(4), 850–859',d:'10.1109/TOH.2024.3452102'},
+{y:2024,k:'j',a:'Masuda Y, Ishikawa H, Ishikawa H, Kezuka T, Miyazaki A, Matsumoto K, Gomi F, Mimura O, Shikishima K, Nakano T, Terao M',t:'Assessment of objective visual function following idebenone administration in patients with Leber hereditary optic neuropathy',v:'Japanese Journal of Ophthalmology, 68(5), 548–555',d:'10.1007/s10384-024-01077-z'},
+{y:2023,k:'j',a:'Sogawa R, Ono F, Terao M, Nagano S, Kawabe J, Node K, Akashi M',t:'Correlation analysis between time awareness and morningness–eveningness preference',v:'Journal of Circadian Rhythms, 21, 2',d:'10.5334/jcr.225'},
+{y:2023,k:'j',a:'Jodai T, Terao M, Jones LA, Ho H-N',t:'Determination of the thermal-tactile simultaneity window for multisensory cutaneous displays',v:'IEEE World Haptics Conference (WHC 2023), 230–236',d:'10.1109/WHC56415.2023.10224482'},
+{y:2021,k:'j',a:'Masuda Y, Takemura H, Terao M, Miyazaki A, Ogawa S, Horiguchi H, Nakadomari S, Matsumoto K, Nakano T, Wandell BA, Amano K',t:'V1 projection zone signals in human macular degeneration depend on task despite absence of visual stimulus',v:'Current Biology, 31(2), 406–412.e3',d:'10.1016/j.cub.2020.10.034'},
+{y:2021,k:'j',a:'Ishikawa H, Masuda Y, Ishikawa H, Shikishima K, Goseki T, Kezuka T, Terao M, Miyazaki A, Matsumoto K, Nishikawa H, Gomi F, Mimura O',t:"Characteristics of Japanese patients with Leber's hereditary optic neuropathy and idebenone trial: a prospective, interventional, non-comparative study",v:'Japanese Journal of Ophthalmology, 65(1), 133–142',d:'10.1007/s10384-020-00789-2'},
+{y:2020,k:'j',a:'Terao M, Nishida S',t:'Direction of apparent motion during smooth pursuit is determined using a mixture of retinal and objective proximities',v:'i-Perception, 11(3)',d:'10.1177/2041669520937320'},
+{y:2018,k:'j',a:'Yoshimine S, Ogawa S, Horiguchi H, Terao M, Miyazaki A, Matsumoto K, Tsuneoka H, Nakano T, Masuda Y, Pestilli F',t:'Age-related macular degeneration affects the optic radiation white matter projecting to locations of retinal damage',v:'Brain Structure and Function, 223(8), 3889–3900',d:'10.1007/s00429-018-1702-5'},
+{y:2016,k:'j',a:'Aoki S, Kawano A, Terao M, Murakami I',t:'Time dilation in a perceptually jittering dot pattern',v:'Journal of Vision, 16(14), 2',d:'10.1167/16.14.2'},
+{y:2015,k:'j',key:1,a:'Terao M, Murakami I, Nishida S',t:'Enhancement of motion perception in the direction opposite to smooth pursuit eye movement',v:'Journal of Vision, 15(13), 2',d:'10.1167/15.13.2'},
+{y:2014,k:'j',a:'Masuda A, Watanabe J, Terao M, Yagi A, Maruya K',t:"A temporal window for estimating surface brightness in the Craik-O'Brien-Cornsweet effect",v:'Frontiers in Human Neuroscience, 8, 855',d:'10.3389/fnhum.2014.00855'},
+{y:2014,k:'j',a:'Ogawa S, Takemura H, Horiguchi H, Terao M, Haji T, Pestilli F, Yeatman JD, Tsuneoka H, Wandell BA, Masuda Y',t:'White matter consequences of retinal receptor and ganglion cell damage',v:'Investigative Ophthalmology & Visual Science, 55(10), 6976–6986',d:'10.1167/iovs.14-14737'},
+{y:2013,k:'j',a:'Hisakata R, Terao M, Murakami I',t:'Illusory position shift induced by motion within a moving envelope during smooth-pursuit eye movements',v:'Journal of Vision, 13(12), 21',d:'10.1167/13.12.21'},
+{y:2012,k:'j',a:'Kobayashi K, Terao M, Murakami I',t:'The aftereffect of a spatial offset between Gabor patches depends on carrier orientations',v:'Journal of Vision, 12(4), 16',d:'10.1167/12.4.16'},
+{y:2012,k:'j',a:'Amano K, Takeda T, Haji T, Terao M, Maruya K, Matsumoto K, Murakami I, Nishida S',t:'Human neural responses involved in spatial pooling of locally ambiguous motion signals',v:'Journal of Neurophysiology, 107(12), 3493–3508',d:'10.1152/jn.00821.2011'},
+{y:2011,k:'j',key:1,a:'Terao M, Murakami I',t:'Compensation for equiluminant color motion during smooth pursuit eye movement',v:'Journal of Vision, 11(6), 12',d:'10.1167/11.6.12'},
+{y:2011,k:'j',a:'Masuda A, Watanabe J, Terao M, Watanabe M, Yagi A, Maruya K',t:"Awareness of central luminance edge is crucial for the Craik-O'Brien-Cornsweet effect",v:'Frontiers in Human Neuroscience, 5, 125',d:'10.3389/fnhum.2011.00125'},
+{y:2010,k:'j',key:1,a:'Terao M, Watanabe J, Yagi A, Nishida S',t:'Smooth pursuit eye movements improve temporal resolution for color perception',v:'PLoS ONE, 5(6), e11214',d:'10.1371/journal.pone.0011214'},
+{y:2009,k:'j',a:'Noritake A, Uttl B, Terao M, Nagai M, Watanabe J, Yagi A',t:"Saccadic compression of rectangle and Kanizsa figures: Now you see it, now you don't",v:'PLoS ONE, 4(7), e6383',d:'10.1371/journal.pone.0006383'},
+{y:2008,k:'j',key:1,a:'Terao M, Watanabe J, Yagi A, Nishida S',t:'Reduction of stimulus visibility compresses apparent time intervals',v:'Nature Neuroscience, 11(5), 541–542',d:'10.1038/nn.2111'},
+{y:2005,k:'j',a:'Noritake A, Yagi A, Terao M, Kazai K',t:'A continuously lit stimulus is perceived to be shorter than a flickering stimulus during a saccade',v:'Spatial Vision, 18(3), 297–316',d:'10.1163/1568568054089384'},
+{y:2005,k:'j',a:'Noritake A, Watanabe J, Ando H, Terao M, Yagi A',t:'Spatial independency in perceived lengths of saccade-induced images',v:'Psychologia, 48(2), 146–153',d:'10.2117/psysoc.2005.146'},
+{y:2021,k:'j',a:'寺尾将彦',t:'眼球運動と対応問題',v:'電子情報通信学会技術研究報告（信学技報）, HIP2021-47, 93–97',d:''},
+{y:2017,k:'c',a:'増田洋一郎・石川裕人・敷島敬悟・宮崎淳・寺尾将彦・小川俊平・堀口浩史・松元健二・仲泊聡・中野匡',t:'レーベル遺伝性視神経症におけるイデベノン投与前後の脳視覚野反応',v:'神経眼科, 34(増補1), 62',d:''},
+{y:2016,k:'c',a:'小川俊平・竹村浩昌・堀口浩史・寺尾将彦・土師知己・林孝彰・宮崎淳・吉嶺松洋・常岡寛・増田洋一郎',t:'網膜色素変性による視索、視放線の拡散強調MRI変化',v:'眼科臨床紀要, 9(8), 673',d:''},
+{y:2016,k:'c',a:'増田洋一郎・小川俊平・吉嶺松洋・堀口浩史・寺尾将彦・宮崎淳・常岡寛',t:'片側臨床的無眼球の脳視覚野反応と脳視路白質構造変化',v:'日本眼科学会雑誌, 120(臨増), 193',d:''},
+{y:2015,k:'c',a:'増田洋一郎・寺尾将彦・土師知己・堀口浩史・小川俊平・林孝彰・吉嶺松洋・村上郁也・仲泊聡・常岡寛',t:'網膜色素変性患者の脳機能',v:'眼科臨床紀要, 8(12), 914',d:''},
+{y:2015,k:'c',a:'増田洋一郎・寺尾将彦・土師知己・堀口浩史・小川俊平・林孝彰・吉嶺松洋・村上郁也・仲泊聡・常岡寛',t:'網膜色素変性患者の脳機能：課題依存性V1反応の網膜部位再現に関する検討',v:'眼科臨床紀要, 8(4), 254',d:''},
+{y:2015,k:'c',a:'小川俊平・増田洋一郎・竹村浩昌・土師知己・寺尾将彦・堀口浩史・吉嶺松洋・敷島敬悟・Wandell B・常岡寛',t:'拡散強調画像法によるレーベル遺伝性視神経症における視路白質経時的変化の検討',v:'日本眼科学会雑誌, 119(臨増), 292',d:''},
+{y:2014,k:'c',a:'増田洋一郎・敷島敬悟・寺尾将彦・天野薫・村上郁也・土師知己・小川俊平・堀口浩史・吉嶺松洋・仲泊聡・常岡寛',t:'レーベル遺伝性視神経症における脳視覚野反応',v:'眼科臨床紀要, 7(6), 465',d:''},
+{y:2014,k:'c',a:'増田洋一郎・寺尾将彦・土師知己・林孝彰・堀口浩史・小川俊平・吉嶺松洋・村上郁也・仲泊聡・常岡寛',t:'黄斑変性患者の脳機能',v:'眼科臨床紀要, 7(6), 454',d:''},
+{y:2014,k:'c',a:'増田洋一郎・寺尾将彦・土師知己・林孝彰・堀口浩史・小川俊平・吉嶺松洋・村上郁也・仲泊聡・常岡寛',t:'黄斑変性患者の脳機能',v:'日本眼科学会雑誌, 118(1), 51–52',d:''},
+{y:2018,k:'a',a:'Ishikawa H, Masuda Y, Gomi F, Shikishima K, Goseki T, Ishikawa H, Kezuka T, Terao M, Miyazaki A, Matsumoto K, Nishikawa H, Okamoto R, Mimura O',t:'Therapeutic effects of idebenone in Japanese patients with Leber hereditary optic neuropathy: A multicenter prospective study',v:'Investigative Ophthalmology & Visual Science, 59(9) (ARVO 2018)',d:''},
+{y:2018,k:'a',a:'Ogawa S, Pestilli F, Yoshimine S, Horiguchi H, Terao M, Makino T, Matsumoto K, Nakano T, Masuda Y',t:'Profound effect of age-related macular degeneration on visual acuity and the white matter projecting to locations of retinal damage',v:'Investigative Ophthalmology & Visual Science, 59(9) (ARVO 2018)',d:''},
+{y:2016,k:'a',a:'Murakami I, Terao M, Osugi T',t:'Utility of prior exposure for perceivers, for searchers, and for researchers',v:'International Journal of Psychology, 51, 1012 (ICP 2016)',d:''},
+{y:2014,k:'a',a:'Terao M, Murakami I',t:'Visual crowding distorts oculomotor space',v:'i-Perception, 5(4), 312 (APCV 2014)',d:''},
+{y:2014,k:'a',a:'Ogawa S, Takemura H, Horiguchi H, Terao M, Haji T, Pestilli F, Yeatman JD, Tsuneoka H, Wandell BA, Masuda Y',t:'Disease in the photoreceptors (JMD) or retinal ganglion cells (LHON) affects optic tract and radiation tissue properties',v:'Investigative Ophthalmology & Visual Science, 55(13) (ARVO 2014)',d:''},
+{y:2013,k:'a',a:'Masuda Y, Terao M, Haji T, Amano K, Horiguchi H, Ogawa S, Murakami I, Matsumoto K, Tsuneoka H, Wandell B',t:'Population receptive field estimates in V1 lesion projection zone of patients with macular degeneration onset at different ages',v:'Investigative Ophthalmology & Visual Science, 54(15) (ARVO 2013)',d:''},
+{y:2011,k:'a',a:'久方瑠美・寺尾将彦・村上郁也',t:'運動による位置ずれに影響する刺激の輪郭運動',v:'Vision, 23(1), 68',d:''},
+{y:2011,k:'a',a:'久方瑠美・寺尾将彦・村上郁也',t:'ガボールパッチの輪郭運動情報とキャリア運動情報が刺激定位に与える影響',v:'基礎心理学研究, 29(2)（日本基礎心理学会第29回大会）',d:''},
+{y:2011,k:'a',a:'寺尾将彦・村上郁也・西田眞也',t:'刺激のコントラストに依存した追跡眼球運動による運動刺激への影響',v:'基礎心理学研究, 29(2)（日本基礎心理学会第29回大会）',d:''},
+{y:2010,k:'a',a:'久方瑠美・寺尾将彦・村上郁也',t:'追跡眼球運動中の“運動による位置ずれ知覚”',v:'Vision, 22(1)',d:''},
+{y:2005,k:'a',a:'寺尾将彦・小川洋和・八木昭宏',t:'形状と配置の反復による文脈手がかり効果は同一のメカニズムによるものか：眼球運動による検討',v:'Technical Report on Attention and Cognition, 6, 1–2',d:''},
+{y:2012,k:'b',a:'寺尾将彦・田中善大・安田傑・上野永子',t:'心理科学の射程',v:'関西学院大学出版会（ISBN 9784862831149）',d:''},
+{y:2011,k:'b',a:'寺尾将彦',t:'眼球運動によって変調される時空間知覚特性についての実験的考察',v:'博士論文（心理学）, 関西学院大学',d:''},
+{y:2016,k:'a',a:'Murakami I, Aoki S, Kawano A, Terao M',t:'Time dilation in a jittering motion perceived in a stationary stimulus',v:'Journal of Vision, 16(12), 1085 (VSS 2016)',d:'10.1167/16.12.1085'},
+{y:2015,k:'a',a:'Terao M, Murakami I',t:'Temporal dynamics of feature integration in peripheral vision and saccadic eye movement',v:'Journal of Vision, 15(12), 96 (VSS 2015)',d:'10.1167/15.12.96'},
+{y:2015,k:'a',a:'Hayashi D, Terao M, Cai L, Osugi T, Murakami I',t:'Diagonal stretch illusion: the distance between dots appearing longer when surrounded by circles',v:'Journal of Vision, 15(12), 467 (VSS 2015)',d:'10.1167/15.12.467'},
+{y:2012,k:'a',a:'Terao M, Murakami I, Nishida S',t:'Motion correspondence based on the perisaccadically compressed space',v:'Journal of Vision, 12(9), 1249 (VSS 2012)',d:'10.1167/12.9.1249'},
+{y:2012,k:'a',a:'寺尾将彦・村上郁也・西田眞也',t:'サッカードによって縮んだ空間に基づく運動対応',v:'基礎心理学研究, 30(2), 217（日本基礎心理学会第30回大会）',d:''},
+{y:2011,k:'a',a:'Terao M, Murakami I, Nishida S',t:'Contrast-dependent effects of smooth pursuit eye movement on the perceived direction of ambiguous retinal motion (Summary of awarded presentation)',v:'The Japanese Journal of Psychonomic Science, 30(1), 133–134',d:'10.14947/psychono.KJ00007667888'},
+{y:2011,k:'a',a:'Hisakata R, Terao M, Murakami I',t:'Effects of envelope motion and carrier motion in Gabor patch on perceived position (Summary of awarded presentation)',v:'The Japanese Journal of Psychonomic Science, 30(1), 129–130',d:'10.14947/psychono.KJ00007667886'},
+{y:2011,k:'a',a:'Hisakata R, Terao M, Murakami I',t:'The motion-induced position shift of a Gabor patch with a moving carrier and a moving envelope viewed with a moving eye',v:'Journal of Vision, 11(11), 700 (VSS 2011)',d:'10.1167/11.11.700'},
+{y:2010,k:'a',a:'Terao M, Murakami I',t:'Compensation for equiluminant chromatic motion during smooth pursuit',v:'Journal of Vision, 10(7), 544 (VSS 2010)',d:'10.1167/10.7.544'},
+{y:2009,k:'a',a:'Nishida S, Terao M, Watanabe J',t:'Trajectory integration of shape and color of moving object',v:'Journal of Vision, 9(8), 21 (VSS 2009)',d:'10.1167/9.8.21'},
+{y:2008,k:'a',a:'Terao M, Watanabe J, Yagi A, Nishida S',t:'Improvement of chromatic temporal resolution during smooth pursuit eye movement',v:'Journal of Vision, 8(6), 663 (VSS 2008)',d:'10.1167/8.6.663'},
+{y:2007,k:'a',a:'Terao M, Watanabe J, Yagi A, Nishida S',t:'Flash visibility degradation compresses apparent brief inter-flash intervals as does saccadic eye movement',v:'Journal of Vision, 7(9), 385 (VSS 2007)',d:'10.1167/7.9.385'},
+{y:2005,k:'a',a:'Terao M, Ogawa H, Yagi A',t:'The repetition of object identities modulates attentional guidance in visual search',v:'Journal of Vision, 5(8), 413 (VSS 2005)',d:'10.1167/5.8.413'},
+{y:2005,k:'a',a:'寺尾将彦・小川洋和・八木昭宏',t:'形状による文脈手がかり効果は何を促進するのか：眼球運動による検討',v:'基礎心理学研究, 23(2), 242（日本基礎心理学会第23回大会）',d:'10.14947/psychono.KJ00004414660'},
+{y:2005,k:'a',a:'則武厚・永井聖剛・寺尾将彦・八木昭宏',t:'カニッツァ刺激における Saccadic Compression',v:'基礎心理学研究, 23(2), 239（日本基礎心理学会第23回大会）',d:'10.14947/psychono.KJ00004414645'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tagTxt={j:['論文','Paper'],c:['国内誌（眼科）','Domestic (ophthalmology)'],b:['著書・学位論文','Book/thesis'],a:['抄録','Abstract']};
+let F='key',Q='',open=false;
+const lang=()=>document.documentElement.dataset.lang;
+function renderPubs(){
+  const q=Q.trim().toLowerCase();
+  const list=P.filter(p=>(F==='all'||(F==='key'?p.key:p.k===F))&&(!q||(p.t+' '+p.a+' '+p.v+' '+p.y).toLowerCase().includes(q)));
+  const years=[...new Set(list.map(p=>p.y))].sort((a,b)=>b-a);
+  const L=lang()==='en'?1:0;
+  document.getElementById('pubs').innerHTML=years.map(y=>'<div class="year"><b>'+y+'</b><div>'+list.filter(p=>p.y===y).map(p=>{
+    const au=esc(p.a).replace(/(Terao M|寺尾将彦)/,'<span class="me">$1</span>');
+    return '<div class="pub"><div class="t">'+esc(p.t)+(p.key?'<span class="key">'+(L?'Key':'代表')+'</span>':'')+'<span class="tag">'+tagTxt[p.k][L]+'</span></div><div class="a">'+au+'</div><div class="v"><i>'+esc(p.v)+'</i>'+(p.d?' · <a href="https://doi.org/'+esc(p.d)+'">doi:'+esc(p.d)+'</a>':'')+'</div></div>';
+  }).join('')+'</div></div>').join('')||'<p>'+(L?'No matches.':'該当なし')+'</p>';
+  const nj=P.filter(p=>p.k==='j').length;
+  document.getElementById('count').textContent=L?`${list.length} of ${P.length} shown · ${nj} papers`:`${P.length}件中${list.length}件を表示・論文 ${nj}件`;
+  document.getElementById('more').textContent=open?(L?'Show key papers only':'代表的業績だけを表示'):(L?`See all publications (${P.length})`:`すべての業績を見る（${P.length}件）`);
+}
+function setLang(l){
+  document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('terao-lang',l)}catch(e){}
+  renderPubs();renderMsgs();renderFlowers();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPubs()}));
+document.getElementById('q').addEventListener('input',e=>{Q=e.target.value;renderPubs()});
+document.getElementById('more').addEventListener('click',()=>{
+  open=!open;document.getElementById('pubtools').hidden=!open;
+  F=open?'all':'key';Q='';document.getElementById('q').value='';
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===F));
+  renderPubs();if(!open)document.getElementById('publications').scrollIntoView({behavior:'smooth'});
+});
+
+/* Messages and flowers go to the family's Google Form */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeZUV2vykjBc7hJ0hE4k-dIWi3hF-sHTQA0i8Outw2nSTS8tQ/formResponse';
+const T=(ja,en)=>lang()==='en'?en:ja;
+const st=document.getElementById('gstatus');
+function renderMsgs(){}
+let mine=false;try{mine=localStorage.getItem('terao-flower')==='1'}catch(e){}
+function renderFlowers(){
+  const b=document.getElementById('fbtn');b.disabled=mine;
+  document.getElementById('fcount').textContent=mine?T('花を贈っていただきました。ありがとうございます。','You left a flower. Thank you.'):'';
+}
+async function send(kind,name,text){
+  const body=new URLSearchParams();body.append('entry.487372836',kind);body.append('entry.1603480404',name);body.append('entry.1023036112',text);
+  await fetch(FORM,{method:'POST',mode:'no-cors',body});
+}
+document.getElementById('fbtn').addEventListener('click',async()=>{
+  if(mine)return;
+  try{await send('花','','');mine=true;try{localStorage.setItem('terao-flower','1')}catch(e){}renderFlowers()}
+  catch(e){st.textContent=T('送信できませんでした。','Could not send. Please try again later.')}
+});
+document.getElementById('gform').addEventListener('submit',async e=>{
+  e.preventDefault();const name=document.getElementById('gname').value.trim(),text=document.getElementById('gtext').value.trim();
+  if(!name||!text)return;
+  const btn=e.target.querySelector('button');btn.disabled=true;
+  try{await send('メッセージ',name,text);e.target.reset();st.textContent=T('メッセージを受け取りました。ありがとうございます。','Thank you for your message.')}
+  catch(err){st.textContent=T('送信できませんでした。','Could not send. Please try again later.')}
+  btn.disabled=false;
+});
+renderPubs();renderFlowers();
+try{const l=localStorage.getItem('terao-lang');if(l==='en'||l==='ja')setLang(l)}catch(e){}
+}
+</script>
+</body>
+</html>
