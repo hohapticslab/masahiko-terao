@@ -457,19 +457,17 @@ const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeZUV2vykjBc7hJ0hE4k-dIWi3h
 const T=(ja,en)=>lang()==='en'?en:ja;
 const st=document.getElementById('gstatus');
 function renderMsgs(){}
-let mine=false;try{mine=localStorage.getItem('terao-flower')==='1'}catch(e){}
-function renderFlowers(){
-  const b=document.getElementById('fbtn');b.disabled=mine;
-  document.getElementById('fcount').textContent=mine?T('花を贈っていただきました。ありがとうございます。','You left a flower. Thank you.'):'';
-}
 async function send(kind,name,text){
   const body=new URLSearchParams();body.append('entry.487372836',kind);body.append('entry.1603480404',name);body.append('entry.1023036112',text);
   await fetch(FORM,{method:'POST',mode:'no-cors',body});
 }
+function renderFlowers(){}
+let sending=false;
 document.getElementById('fbtn').addEventListener('click',async()=>{
-  if(mine)return;
-  try{await send('花','','');mine=true;try{localStorage.setItem('terao-flower','1')}catch(e){}renderFlowers()}
+  if(sending)return;sending=true;const b=document.getElementById('fbtn');b.disabled=true;
+  try{await send('花','','');document.getElementById('fcount').textContent=T('花を贈っていただきました。ありがとうございます。','You left a flower. Thank you.')}
   catch(e){st.textContent=T('送信できませんでした。','Could not send. Please try again later.')}
+  setTimeout(()=>{b.disabled=false;sending=false},1500);
 });
 document.getElementById('gform').addEventListener('submit',async e=>{
   e.preventDefault();const name=document.getElementById('gname').value.trim(),text=document.getElementById('gtext').value.trim();
